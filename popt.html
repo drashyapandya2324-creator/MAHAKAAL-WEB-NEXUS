@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <meta name="description" content="Mahkaal Web Nexus — Full-stack web engineering, secure payments and interactive demo node." />
+    <title>Mahkaal Web Nexus | Software Engineering Hub</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;500&family=Inter:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --neon-cyan: #00f3ff; --deep-blue: #0a192f; --terminal-green: #00ff41;
+            --text-main: #ccd6f6; --panel-bg: rgba(17, 34, 64, 0.9);
+            --transition: all 0.3s ease;
+        }
+
+        .light-theme {
+            --deep-blue: #f0f2f5; --panel-bg: rgba(255, 255, 255, 0.9);
+            --text-main: #1a1a1a; --neon-cyan: #007bff;
+        }
+
+        * { box-sizing: border-box; }
+        html, body { height: 100%; }
+        body {
+            font-family: 'Inter', sans-serif; margin: 0; background-color: var(--deep-blue);
+            color: var(--text-main); overflow-x: hidden; transition: var(--transition);
+        }
+
+        #particles-js { position: fixed; width: 100%; height: 100%; top: 0; left: 0; z-index: -1; }
+
+        header {
+            display: flex; justify-content: space-between; align-items: center; padding: 10px 5%;
+            background: rgba(10, 25, 47, 0.95); border-bottom: 2px solid var(--neon-cyan);
+            backdrop-filter: blur(10px); position: sticky; top: 0; z-index: 1000;
+        }
+
+        .brand-title { font-family: 'Fira Code', monospace; font-size: 1.2rem; font-weight: bold; color: var(--neon-cyan); text-transform: uppercase; }
+
+        nav { display: flex; flex-wrap: wrap; gap: 10px; }
+        nav a { color: var(--text-main); text-decoration: none; font-size: 0.75rem; font-family: 'Fira Code', monospace; cursor: pointer; padding: 5px; }
+
+        .controls { display: flex; align-items: center; gap: 15px; }
+        .theme-btn { cursor: pointer; font-size: 1.2rem; background: transparent; border: none; color: inherit; }
+
+        .section { display: none; padding: 40px 10%; min-height: 80vh; animation: codeType 0.6s ease-out; }
+        .active { display: block; }
+        @keyframes codeType { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        .code-window { background: var(--panel-bg); border: 1px solid #233554; border-radius: 8px; padding: 25px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); margin-bottom: 20px; }
+        
+        /* Spotify Embed */
+        .spotify-container { margin-top: 20px; border-radius: 12px; overflow: hidden; border: 1px solid var(--neon-cyan); }
+
+        /* Game Node */
+        #game-container { position: relative; width: 100%; max-width: 800px; height: 350px; margin: auto; background: #000; border: 2px solid var(--neon-cyan); border-radius: 8px; overflow: hidden; }
+        #gameCanvas { width: 100%; height: 100%; display: block; background: transparent; }
+
+        .card { background: #112240; padding: 20px; border-radius: 4px; border-top: 2px solid var(--neon-cyan); margin-bottom: 15px; }
+        .progress-bar { width: 100%; height: 8px; background: #233554; border-radius: 4px; overflow: hidden; }
+        .progress-fill { height: 100%; background: var(--terminal-green); transition: width 1s ease; }
+
+        .payment-qr { background: #fff; width: 180px; height: 180px; margin: 15px auto; border-radius: 8px; padding: 10px; display: flex; align-items: center; justify-content: center; }
+
+        #ai-launcher { position: fixed; bottom: 20px; right: 20px; width: 60px; height: 60px; background: var(--neon-cyan); border-radius: 50%; display: flex; justify-content: center; align-items: center; cursor: pointer; z-index: 3000; box-shadow: 0 0 15px var(--neon-cyan); }
+        #ai-window { position: fixed; bottom: 90px; right: 20px; width: 320px; background: #020c1b; border: 1px solid var(--neon-cyan); border-radius: 8px; display: none; flex-direction: column; z-index: 3000; }
+        #ai-window.open { display: flex; }
+        #ai-display { height: 280px; overflow-y: auto; padding: 15px; font-family: 'Fira Code', monospace; font-size: 0.8rem; color: #64ffda; border-bottom: 1px solid var(--neon-cyan); background: #081125; }
+        #ai-input { background: #020c1b; border: none; padding: 15px; color: var(--neon-cyan); font-family: 'Fira Code', monospace; outline: none; width: 100%; }
+
+        .wa-float { position: fixed; bottom: 20px; left: 20px; background: #25D366; color: #fff; padding: 12px 20px; border-radius: 4px; text-decoration: none; font-weight: bold; font-family: 'Fira Code', monospace; z-index: 2000; }
+
+        @media (max-width: 640px) {
+            header { padding: 10px; }
+            .brand-title { font-size: 1rem; }
+            #game-container { height: 260px; }
+        }
+    </style>
+</head>
+<body>
+
+<div id="particles-js" aria-hidden="true"></div>
+
+<header>
+    <div class="logo-section"><span class="brand-title">Mahkaal_Nexus.exe</span></div>
+    <div class="controls">
+        <nav role="navigation" aria-label="Primary">
+            <a role="button" tabindex="0" onclick="route('home')">Init()</a>
+            <a role="button" tabindex="0" onclick="route('game')">Boski_Run.exe</a>
+            <a role="button" tabindex="0" onclick="route('dash')">Tracker.log</a>
+            <a role="button" tabindex="0" onclick="route('pay')">Secure_Pay.exe</a>
+            <a role="button" tabindex="0" onclick="route('contact')">Connect.sh</a>
+        </nav>
+        <button class="theme-btn" aria-pressed="false" id="themeToggle" title="Toggle theme">🌓</button>
+    </div>
+</header>
+
+<main>
+    <section id="home" class="section active" aria-labelledby="home-heading">
+        <div class="code-window">
+            <h1 id="home-heading">Full-Stack Web Engineering</h1>
+            <p>Architecting secure digital ecosystems. Professional build starting at ₹5,000.</p>
+            
+            <div class="spotify-container" aria-hidden="false">
+                <iframe title="Curated development playlist" style="border-radius:12px" src="https://open.spotify.com/embed/playlist/37i9dQZF1DX5Ejj00u9SOH?utm_source=generator&theme=0" width="100%" height="152" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture" loading="lazy"></iframe>
+            </div>
+            <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1200&q=80" style="width:100%; border-radius:8px; margin-top:20px; border:1px solid var(--neon-cyan);" alt="Developer workstation showing laptop, coffee, and monitor">
+        </div>
+    </section>
+
+    <section id="game" class="section" aria-labelledby="game-heading">
+        <div class="code-window">
+            <h2 id="game-heading">Boski Running Node</h2>
+            <div id="game-container" role="application" aria-label="Simple runner game">
+                <canvas id="gameCanvas" aria-hidden="false"></canvas>
+
+                <div id="game-overlay" style="display:none; position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); text-align:center;">
+                    <h1 style="color:var(--neon-cyan);">GAMEOVER</h1>
+                    <button id="restartBtn" style="background:var(--neon-cyan); padding:10px 20px; border:none; cursor:pointer; font-family:'Fira Code';">RESTART</button>
+                </div>
+
+                <div id="start-screen" style="position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); text-align:center;">
+                    <button id="startBtn" style="background:var(--neon-cyan); padding:10px 20px; border:none; cursor:pointer; font-family:'Fira Code';">START_GAME</button>
+                </div>
+            </div>
+            <p style="font-size:0.9rem; color:var(--text-main); margin-top:12px;">Click/tap or press Space to jump.</p>
+        </div>
+    </section>
+
+    <section id="dash" class="section" aria-labelledby="dash-heading">
+        <div class="code-window">
+            <h2 id="dash-heading">Active Project Cycles</h2>
+            <div class="card">
+                <h3>Enterprise ERP Implementation</h3>
+                <div class="progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="85"><div class="progress-fill" style="width: 85%;"></div></div>
+                <span>85% - Backend Testing</span>
+            </div>
+            <!-- original attachment placeholder left as-is for backend integration -->
+            [attachment_0](attachment)
+        </div>
+    </section>
+
+    <section id="pay" class="section" aria-labelledby="pay-heading">
+        <div class="code-window">
+            <h2 id="pay-heading">Secure Payment Node</h2>
+            <div class="payment-qr" aria-hidden="false"><img src="https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=upi://pay?pa=drashyapandya@ybl" alt="UPI QR code for drashyapandya@ybl"></div>
+            <div style="text-align:center; color:var(--terminal-green); font-family:'Fira Code';">VPA: drashyapandya@ybl</div>
+        </div>
+    </section>
+
+    <section id="contact" class="section" aria-labelledby="contact-heading">
+        <div style="text-align:center;">
+            <img src="1000055689.jpg" alt="Two engineers smiling" style="width:100%; max-width:400px; border:1px solid var(--neon-cyan); border-radius:8px; margin-bottom:15px;">
+            <div style="font-family:'Fira Code'; color:var(--terminal-green);">
+                &gt; ER. DRASHYA PARESHBHAI PANDYA | 6353368690<br>
+                &gt; ER. PREM RATHORE | 7863061988
+            </div>
+        </div>
+    </section>
+</main>
+
+<a href="https://wa.me/916353368690" class="wa-float" target="_blank" rel="noopener noreferrer" aria-label="Open WhatsApp chat">./whatsapp_nexus</a>
+
+<div id="ai-launcher" aria-controls="ai-window" aria-expanded="false" role="button" tabindex="0"><span style="font-size: 25px;">⚡</span></div>
+<div id="ai-window" role="dialog" aria-label="Mahkaal AI console" aria-hidden="true">
+    <div style="background:#112240; padding:10px; font-family:'Fira Code'; font-size:0.75rem; border-bottom:1px solid var(--neon-cyan);">MAHKAAL_AI_v2.1</div>
+    <div id="ai-display">System ready. Identify yourself by name...</div>
+    <input type="text" id="ai-input" placeholder="Type name or command..." aria-label="AI input">
+</div>
+
+<script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js" defer></script>
+<script>
+    // Basic routing
+    function route(id) {
+        document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+        const el = document.getElementById(id);
+        if (el) el.classList.add('active');
+    }
+
+    // Theme toggle
+    const themeToggle = document.getElementById('themeToggle');
+    themeToggle.addEventListener('click', () => {
+        const pressed = document.body.classList.toggle('light-theme');
+        themeToggle.setAttribute('aria-pressed', String(pressed));
+    });
+
+    // AI window toggle (keyboard + mouse friendly)
+    const aiLauncher = document.getElementById('ai-launcher');
+    const aiWindow = document.getElementById('ai-window');
+    const aiDisplay = document.getElementById('ai-display');
+    const aiInput = document.getElementById('ai-input');
+
+    function setAiOpen(open) {
+        aiWindow.classList.toggle('open', open);
+        aiLauncher.setAttribute('aria-expanded', String(open));
+        aiWindow.setAttribute('aria-hidden', String(!open));
+        if (open) aiInput.focus();
+    }
+
+    aiLauncher.addEventListener('click', () => setAiOpen(!aiWindow.classList.contains('open')));
+    aiLauncher.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setAiOpen(!aiWindow.classList.contains('open')); } });
+
+    // Speech helper with defensive checks
+    function speak(text) {
+        if ('speechSynthesis' in window) {
+            try {
+                window.speechSynthesis.cancel();
+                const s = new SpeechSynthesisUtterance(text);
+                window.speechSynthesis.speak(s);
+            } catch (err) {
+                // ignore synthesis errors (some browsers block autoplay)
+                console.warn('Speech synthesis failed', err);
+            }
+        }
+    }
+
+    // AI console logic (simple, local)
+    let user = "";
+    aiInput.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') {
+            const v = aiInput.value.trim();
+            aiInput.value = '';
+            if (!v) return;
+            const l = v.toLowerCase();
+            let r = '';
+            if (!user) {
+                user = v;
+                r = `Access granted. Hello ${user}! I am Mahkaal AI. How can I assist you with your software engineering today?`;
+            } else if (l.includes('price') || l.includes('rate')) {
+                r = `Rates: Core Build ₹5,000, Professional Tier ₹10,000. You can pay via the Secure Pay section using UPI.`;
+            } else if (l.includes('contact') || l.includes('drash') || l.includes('prem')) {
+                r = `You can connect via the Contact section or WhatsApp link.`;
+            } else {
+                r = `I am Mahkaal Intelligence. Ask about rates, time, or connect to Er. Drashya and Er. Prem Rathore.`;
+            }
+            aiDisplay.innerHTML += `<div style="color:white; margin-top:10px;">&gt; ${escapeHtml(v)}</div><div>${escapeHtml(r)}</div>`;
+            aiDisplay.scrollTop = aiDisplay.scrollHeight;
+            speak(r);
+        }
+    });
+
+    function escapeHtml(s) { return String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+
+    // Game logic with responsive canvas and keyboard/touch/jump
+    (function setupGame() {
+        const canvas = document.getElementById('gameCanvas');
+        if (!canvas) return;
+        const ctx = canvas.getContext && canvas.getContext('2d');
+        if (!ctx) return;
+
+        const container = document.getElementById('game-container');
+        const overlay = document.getElementById('game-overlay');
+        const startScreen = document.getElementById('start-screen');
+        const startBtn = document.getElementById('startBtn');
+        const restartBtn = document.getElementById('restartBtn');
+
+        let gameActive = false, score = 0, obstacles = [], frame = 0, rafId = null;
+        let player = { x: 50, y: 0, w: 30, h: 30, dy: 0, jump: -12, gravity: 0.6, grounded: false };
+
+        function resizeCanvas() {
+            // match internal canvas pixels to container size for crisp drawing
+            const w = container.clientWidth;
+            const h = container.clientHeight;
+            const dpr = window.devicePixelRatio || 1;
+            canvas.width = Math.max(300, Math.floor(w * dpr));
+            canvas.height = Math.max(150, Math.floor(h * dpr));
+            canvas.style.width = w + 'px';
+            canvas.style.height = h + 'px';
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            // reset player vertical position to ground
+            player.y = canvas.height / dpr - 20 - player.h;
+        }
+
+        function startGame() {
+            gameActive = true; score = 0; obstacles = []; frame = 0;
+            overlay.style.display = 'none'; startScreen.style.display = 'none';
+            resizeCanvas();
+            player.y = canvas.height / (window.devicePixelRatio || 1) - 20 - player.h;
+            player.dy = 0; player.grounded = true;
+            if (rafId) cancelAnimationFrame(rafId);
+            rafId = requestAnimationFrame(gameLoop);
+        }
+
+        function endGame() {
+            gameActive = false;
+            overlay.style.display = 'block';
+        }
+
+        function gameLoop() {
+            if (!gameActive) return;
+            const w = canvas.width / (window.devicePixelRatio || 1);
+            const h = canvas.height / (window.devicePixelRatio || 1);
+            ctx.clearRect(0, 0, w, h);
+
+            // physics
+            player.dy += player.gravity;
+            player.y += player.dy;
+            if (player.y + player.h > h - 20) {
+                player.y = h - 20 - player.h;
+                player.dy = 0;
+                player.grounded = true;
+            }
+
+            // draw player
+            ctx.fillStyle = "#00f3ff";
+            ctx.fillRect(player.x, player.y, player.w, player.h);
+
+            // spawn obstacles
+            if (frame % 95 === 0) obstacles.push({ x: w, w: 25, h: 40 + Math.random() * 30 });
+
+            // update obstacles
+            for (let i = obstacles.length - 1; i >= 0; i--) {
+                const ob = obstacles[i];
+                ob.x -= 6;
+                ctx.fillStyle = "#ff4d4d";
+                ctx.fillRect(ob.x, h - 20 - ob.h, ob.w, ob.h);
+
+                // collision
+                if (player.x < ob.x + ob.w && player.x + player.w > ob.x && player.y + player.h > h - 20 - ob.h) {
+                    endGame();
+                }
+
+                if (ob.x + ob.w < 0) obstacles.splice(i, 1);
+            }
+
+            // HUD
+            ctx.fillStyle = "#fff";
+            ctx.font = "16px 'Fira Code', monospace";
+            ctx.fillText("SCORE: " + score, 20, 30);
+
+            score++; frame++;
+            rafId = requestAnimationFrame(gameLoop);
+        }
+
+        // controls
+        function jump() {
+            if (gameActive && player.grounded) {
+                player.dy = player.jump;
+                player.grounded = false;
+            }
+        }
+
+        canvas.addEventListener('pointerdown', () => jump());
+        // keyboard
+        window.addEventListener('keydown', (e) => {
+            if (e.code === 'Space') {
+                e.preventDefault();
+                if (!gameActive) startGame();
+                else jump();
+            }
+            if (e.code === 'Enter') {
+                // start if not active
+                if (!gameActive) startGame();
+            }
+        });
+
+        startBtn.addEventListener('click', startGame);
+        startBtn.addEventListener('keydown', (e) => { if (e.key === 'Enter') startGame(); });
+        restartBtn.addEventListener('click', startGame);
+
+        // resize handling
+        const debouncedResize = debounce(() => { if (gameActive) resizeCanvas(); else resizeCanvas(); }, 120);
+        window.addEventListener('resize', debouncedResize);
+
+        // init size
+        resizeCanvas();
+
+        // helpers
+        function debounce(fn, ms){ let t; return () => { clearTimeout(t); t = setTimeout(fn, ms); }; }
+    })();
+
+    // particles load after DOM is ready
+    document.addEventListener('DOMContentLoaded', () => {
+        if (window.particlesJS) {
+            try {
+                particlesJS('particles-js', { "particles": { "number": { "value": 50 }, "color": { "value": "#00f3ff" }, "line_linked": { "enable": true, "opacity": 0.2 }, "move": { "enable": true, "speed": 2 } } });
+            } catch (err) {
+                console.warn('particlesJS failed to init', err);
+            }
+        }
+    });
+</script>
+</body>
+</html>
